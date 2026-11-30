@@ -38,6 +38,7 @@ setuptools.setup(
     python_requires=">=3.9",
     install_requires=[
         "graphviz>=0.9.0",
+        "ipython>=7.0.0",
         "matplotlib>=3.5.2",
         "numpy>=1.11.0",
         "pandas>=0.23.0",
