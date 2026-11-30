@@ -633,7 +633,7 @@ class vDFPlot(vDFMachineLearning):
 
             The below example is a very basic one. For
             other more detailed examples and customization
-            options, please see :ref:`chart_gallery.barh`
+            options, please see :ref:`chart_gallery.bar`
 
         Let's begin by importing `VerticaPy`.
 

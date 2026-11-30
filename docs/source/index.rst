@@ -214,16 +214,17 @@ Customer Testimonials
     :maxdepth: 1
     :titlesonly:
 
-    getting_started
-    connection
-    whats_new
-    contribution_guidelines
-    examples
-    api
-    chart_gallery
-    user_guide
-    user_defined_funcs
-    benchmarks
-    statistics
-    vertica_documentation
-    connectors
+    /getting_started/index
+    /getting_started/connection
+    /whats_new/index
+    /contributing/index
+    /examples/index
+    /reference/index
+    /chart_gallery/index
+    /user_guide/index
+    /user_guide/user_defined_functions
+    /benchmarks/index
+    /about/statistics
+    /about/vertica_documentation
+    /getting_started/integrations
+    /about/index

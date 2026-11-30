@@ -358,7 +358,7 @@ def validation_curve(
 
         The below example is a very basic one. For
         other more detailed examples and customization
-        options, please see :ref:`chart_gallery.learning`_
+        options, please see :ref:`chart_gallery.validation`
 
     We import :py:mod:`verticapy`:
 

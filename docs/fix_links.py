@@ -45,17 +45,33 @@ def replace_links(html_file_path, replacement):
         r'<a href="./home.html">', f'<a href="{replacement}home.html">', updated_content
     )
 
+    # Links rendered on every page by conf.py (search form, logo, loader image)
+    # are relative to the HTML root and must be adjusted for nested pages.
+    updated_content, count4 = re.subn(
+        r"action='search.html'", f"action='{replacement}search.html'", updated_content
+    )
+    updated_content, count5 = re.subn(
+        r'<a href="index.html">', f'<a href="{replacement}index.html">', updated_content
+    )
+    updated_content, count6 = re.subn(
+        r'src="_static/loader.gif"',
+        f'src="{replacement}_static/loader.gif"',
+        updated_content,
+    )
+
     # Write the updated content back to the file
     with open(html_file_path, "w") as file:
         file.write(updated_content)
 
     # Check if patterns were found and print a message
-    if count1 > 0:
+    if count1 + count4 > 0:
         print(f"Replaced Search links in {html_file_path}")
     if count2 > 0:
         print(f"Replaced Top Header links in {html_file_path}")
-    if count3 > 0:
+    if count3 + count5 > 0:
         print(f"Replaced Logo links in {html_file_path}")
+    if count6 > 0:
+        print(f"Replaced Loader image links in {html_file_path}")
 
 
 def main():
