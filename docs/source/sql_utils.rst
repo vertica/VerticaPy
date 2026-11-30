@@ -52,6 +52,19 @@ Drop Data
 
 ______
 
+Rename Relations
+------------------
+
+.. currentmodule:: verticapy
+
+.. autosummary::
+   :toctree: api/
+
+   rename_table
+
+
+______
+
 Database Information
 ---------------------
 
