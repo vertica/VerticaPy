@@ -333,6 +333,24 @@ Team Members
 
           Product Manager
 
+    .. grid-item::
+
+        .. card:: Sirajuddin Sharieff
+          :img-top: ../_static/website/about_us/team/sirajuddin_sharieff.png
+          :text-align: center
+          :class-card: member-pics-card
+
+          Senior Manager, Software Engineering
+
+    .. grid-item::
+
+        .. card:: Gunjan Sharma
+          :img-top: ../_static/website/about_us/team/gunjan_sharma.png
+          :text-align: center
+          :class-card: member-pics-card
+
+          Senior Software Engineer
+
 
 VerticaPy Statistics
 --------------------
