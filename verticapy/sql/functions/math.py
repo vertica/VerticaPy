@@ -44,7 +44,7 @@ def apply(func: SQLExpression, *args, **kwargs) -> StringSQL:
     func: SQLExpression
         Vertica Function. For geospatial
         functions, you can write  the function
-        name without the ST_ or STV_ prefix.
+        name without the ``ST_`` or ``STV_`` prefix.
     args: SQLExpression, optional
         Expressions.
     kwargs: SQLExpression, optional

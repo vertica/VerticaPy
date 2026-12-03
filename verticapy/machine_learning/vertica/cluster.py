@@ -694,7 +694,7 @@ class KMeans(Clustering):
         from their own contour plot. This visual representation aids in
         exploring predictions and gaining a deeper understanding of how
         these models perform in different scenarios. Please refer to
-        :ref:`chart_gallery.contour_plot` for more examples.
+        :ref:`chart_gallery.contour` for more examples.
 
     Parameter Modification
     ^^^^^^^^^^^^^^^^^^^^^^^
@@ -722,7 +722,7 @@ class KMeans(Clustering):
         model.register("model_v1")
 
     Please refer to
-    :ref:`/notebooks/ml/model_tracking_versioning/index.ipynb`
+    :ref:`user_guide.machine_learning.model_tracking`
     for more details on model
     tracking and versioning.
 
@@ -1387,7 +1387,7 @@ class KPrototypes(KMeans):
         from their own contour plot. This visual representation aids in
         exploring predictions and gaining a deeper understanding of how
         these models perform in different scenarios. Please refer to
-        :ref:`chart_gallery.contour_plot` for more examples.
+        :ref:`chart_gallery.contour` for more examples.
 
     Parameter Modification
     ^^^^^^^^^^^^^^^^^^^^^^^
@@ -1415,7 +1415,7 @@ class KPrototypes(KMeans):
         model.register("model_v1")
 
     Please refer to
-    :ref:`/notebooks/ml/model_tracking_versioning/index.ipynb`
+    :ref:`user_guide.machine_learning.model_tracking`
     for more details on model
     tracking and versioning.
 
@@ -2037,7 +2037,7 @@ class BisectingKMeans(KMeans, Tree):
         from their own contour plot. This visual representation aids in
         exploring predictions and gaining a deeper understanding of how
         these models perform in different scenarios. Please refer to
-        :ref:`chart_gallery.contour_plot` for more examples.
+        :ref:`chart_gallery.contour` for more examples.
 
     Parameter Modification
     ^^^^^^^^^^^^^^^^^^^^^^^
@@ -2067,7 +2067,7 @@ class BisectingKMeans(KMeans, Tree):
         model.register("model_v1")
 
     Please refer to
-    :ref:`/notebooks/ml/model_tracking_versioning/index.ipynb`
+    :ref:`user_guide.machine_learning.model_tracking`
     for more details on model
     tracking and versioning.
 

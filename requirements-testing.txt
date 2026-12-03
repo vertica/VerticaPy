@@ -3,7 +3,10 @@ tqdm
 # ``to_pandas()`` (breaking arithmetic on string columns in the test suite).
 # Pin to the 2.x line until the tests are migrated to the pandas 3.0 API.
 pandas<3
-pytest
+# pytest 9 rejects pytest.approx() on non-numeric values (str/None) and on
+# nested containers, which the test suite relies on. Pin to the 8.x line until
+# those assertions are migrated.
+pytest<9
 pytest-timeout
 pytest-cov
 parameterized
@@ -23,4 +26,6 @@ statsmodels
 bs4
 ipywidgets
 requests
-pyarrow
+# pyarrow 26 requires NumPy 2, but tensorflow==2.15.1 (see tox.ini) keeps
+# NumPy on 1.x, so pandas cannot load pyarrow for parquet I/O.
+pyarrow<26

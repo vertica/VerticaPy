@@ -80,9 +80,9 @@ def testing(
         vp.vDataFrame("public.titanic")
 
     If you want to make some transformations checkout
-    :py:function:`~pipeline._transform.transformation`.
+    :py:func:`~pipeline._transform.transformation`.
     Then you can train a model, see
-    :py:function:`~pipeline._train.train`.
+    :py:func:`~pipeline._train.train`.
 
     .. code-block:: python
 
@@ -118,7 +118,7 @@ def testing(
     testing step of a pipeline.
 
     Then you can train a model, see
-    :py:function:`~pipeline._train.train`.
+    :py:func:`~pipeline._train.train`.
 
     .. code-block:: python
 
