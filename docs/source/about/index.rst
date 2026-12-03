@@ -35,7 +35,7 @@ Elevate Your Analytics Journey with VerticaPy's Expertise
     - In-Database Execution  
     - Scalable Analytics
 
-    `Learn More <../../documentation/user_guide_vdf.html>`_
+    :ref:`Learn More <user_guide.introduction.vdf>`
 
 .. tab:: Ease of Use
 
@@ -61,7 +61,7 @@ Elevate Your Analytics Journey with VerticaPy's Expertise
     - Intuitive APIs
     - Comprehensive Documentation
 
-    `Learn More <../../documentation/user_guide_vdf.html>`_
+    :ref:`Learn More <user_guide.introduction.vdf>`
 
 .. tab:: Advanced Analytics
 
@@ -111,7 +111,7 @@ Elevate Your Analytics Journey with VerticaPy's Expertise
     - Interactive Exploration at Your Fingertips
     - Integrate with Analytical Power
 
-    `Learn More <../../documentation/chart.html>`_
+    :ref:`Learn More <chart_gallery>`
 
 .. grid:: 1
 
@@ -360,4 +360,4 @@ VerticaPy Statistics
 * 83.16% CodeCov
 * 86.9% PyLint
 
-`Learn More <../../documentation/statistics.html>`_
+:ref:`Learn More <statistics>`
