@@ -5,8 +5,6 @@
 Geospatial
 ==============
 
-______
-
 Geospatial Functions
 --------------------------
 

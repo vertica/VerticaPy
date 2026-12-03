@@ -78,7 +78,7 @@ class vDFPlot(vDFMachineLearning):
             The position of the whiskers.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional parameter to
             pass to the plotting functions.
 
@@ -326,7 +326,7 @@ class vDFPlot(vDFMachineLearning):
 
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any optional parameter to
             pass  to the plotting functions.
 
@@ -617,7 +617,7 @@ class vDFPlot(vDFMachineLearning):
 
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional parameter to
             pass to the plotting functions.
 
@@ -839,7 +839,7 @@ class vDFPlot(vDFMachineLearning):
             represent each column's ``h``.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any optional parameter to
             pass to the plotting functions.
 
@@ -999,7 +999,7 @@ class vDFPlot(vDFMachineLearning):
             invalid.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter  to  pass  to  the plotting
             functions.
 
@@ -1149,7 +1149,7 @@ class vDFPlot(vDFMachineLearning):
             Set the x limits of the current axes.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any optional parameter to pass to the plotting
             functions.
 
@@ -1351,7 +1351,7 @@ class vDFPlot(vDFMachineLearning):
 
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any   optional  parameter  to   pass  to  the
             plotting functions.
 
@@ -1496,7 +1496,7 @@ class vDFPlot(vDFMachineLearning):
             If set to True, the Median is drawn.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional parameter to pass to the  plotting
             functions.
 
@@ -1771,7 +1771,7 @@ class vDFPlot(vDFMachineLearning):
             the final drawing.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional parameter to pass to the  plotting
             functions.
 
@@ -1892,7 +1892,7 @@ class vDFPlot(vDFMachineLearning):
             numerical vDataColumns.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional parameter to pass to  the plotting
             functions.
 
@@ -2042,7 +2042,7 @@ class vDFPlot(vDFMachineLearning):
             parameter is empty or invalid.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any optional parameter to pass to the plotting
             functions.
 
@@ -2200,7 +2200,7 @@ class vDFPlot(vDFMachineLearning):
             Path  to the  image used as a background.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional parameter to pass to the  plotting
             functions.
 
@@ -2340,7 +2340,7 @@ class vDFPlot(vDFMachineLearning):
             Path to the image to display as background.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter  to pass to the  plotting
             functions.
 
@@ -2514,7 +2514,7 @@ class vDFPlot(vDFMachineLearning):
         max_nb_points: int, optional
             Maximum  number of points to display for
             each scatter plot.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter  to pass to the
             plotting functions.
 
@@ -2626,7 +2626,7 @@ class vDFPlot(vDFMachineLearning):
             Inliers border color.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter to pass to  the
             plotting functions.
 
@@ -2890,7 +2890,7 @@ class vDCPlot(vDCScaler):
             The position of the whiskers.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter  to  pass to the  plotting
             functions.
 
@@ -3065,7 +3065,7 @@ class vDCPlot(vDCScaler):
 
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter  to  pass to the  plotting
             functions.
 
@@ -3234,7 +3234,7 @@ class vDCPlot(vDCScaler):
 
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter  to  pass to the  plotting
             functions.
 
@@ -3399,7 +3399,7 @@ class vDCPlot(vDCScaler):
 
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional parameter to pass to  the  plotting
             functions.
 
@@ -3536,7 +3536,7 @@ class vDCPlot(vDCScaler):
             h is computed.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional parameter to pass to  the  plotting
             functions.
 
@@ -3692,7 +3692,7 @@ class vDCPlot(vDCScaler):
             filtered.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter  to  pass  to  the  plotting
             functions.
 
@@ -3841,7 +3841,7 @@ class vDCPlot(vDCScaler):
             Set the x limits of the current axes.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter  to  pass   to  the
             plotting functions.
 
@@ -4022,7 +4022,7 @@ class vDCPlot(vDCScaler):
             the 3rd of November 1993.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter  to pass to the  plotting
             functions.
 
@@ -4156,7 +4156,7 @@ class vDCPlot(vDCScaler):
 
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter  to pass to the  plotting
             functions.
 
@@ -4276,7 +4276,7 @@ class vDCPlot(vDCScaler):
             If set to True, the Median is drawn.
         chart: PlottingObject, optional
             The chart object to plot on.
-        **style_kwargs
+        ``**style_kwargs``
             Any  optional  parameter  to pass to the  plotting
             functions.
 

@@ -4,8 +4,6 @@
 Statistical Functions
 ======================
 
-______
-
 
 
 Heteroscedascity
@@ -93,9 +91,3 @@ Time Series - Decomposition
    :toctree: ../api/
 
    tsa.seasonal_decompose
-
-
-
-______
-
-

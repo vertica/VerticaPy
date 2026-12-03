@@ -4,8 +4,6 @@
 Classification
 ===============
 
-______
-
 
 Linear Models
 -------------
@@ -567,7 +565,3 @@ Nearest Centroid (Beta)
    :toctree: ../../../api/
 
    NearestCentroid.object_type
-
-
-_____
-

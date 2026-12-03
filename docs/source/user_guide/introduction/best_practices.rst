@@ -137,14 +137,14 @@ First, create a :py:mod:`~verticapy.vDataFrame`, then perform some operations on
 
     titanic = vp.vDataFrame("public.titanic")
     titanic["sex"].label_encode()["boat"].fillna(method = "0ifnull")["name"].str_extract(
-        ' ([A-Za-z]+)\.').eval("family_size", expr = "parch + sibsp + 1").drop(
+        r' ([A-Za-z]+)\.').eval("family_size", expr = "parch + sibsp + 1").drop(
         columns = ["cabin", "body", "ticket", "home.dest"])["fare"].fill_outliers().fillna()
 
 .. ipython:: python
     :suppress:
 
     titanic = vp.vDataFrame("public.titanic")
-    titanic["sex"].label_encode()["boat"].fillna(method = "0ifnull")["name"].str_extract(' ([A-Za-z]+)\.').eval("family_size", expr = "parch + sibsp + 1").drop(columns = ["cabin", "body", "ticket", "home.dest"])["fare"].fill_outliers().fillna()
+    titanic["sex"].label_encode()["boat"].fillna(method = "0ifnull")["name"].str_extract(r' ([A-Za-z]+)\.').eval("family_size", expr = "parch + sibsp + 1").drop(columns = ["cabin", "body", "ticket", "home.dest"])["fare"].fill_outliers().fillna()
 
 .. ipython:: python
 

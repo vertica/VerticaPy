@@ -434,6 +434,3 @@ Text
 
         @savefig plotting_matplotlib_acf_custom_yaxis_label.png
         data.acf(column = "number", ts = "date", method = "pearson").set_ylabel("Custom Y Axis")
-
-_____
-

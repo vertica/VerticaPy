@@ -140,7 +140,7 @@ class PieChart(MatplotlibBase):
                     "explode": explode,
                 }
             ax.pie(
-                self.data["y"],
+                np.asarray(self.data["y"], dtype=float),
                 labels=self.layout["labels"],
                 **self._update_dict(kwargs, style_kwargs),
             )

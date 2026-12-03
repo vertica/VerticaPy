@@ -734,6 +734,3 @@ Text
 
         @savefig plotting_matplotlib_roc_curve_custom_yaxis_label.png
         model.roc_curve().set_ylabel("Custom Y Axis")
-
-_____
-

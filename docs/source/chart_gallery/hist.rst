@@ -812,6 +812,3 @@ Text
 
         @savefig plotting_matplotlib_hist_custom_yaxis_label.png
         data["score1"].hist().set_ylabel("Custom Y Axis")
-
-_____
-

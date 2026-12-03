@@ -1465,5 +1465,3 @@ Text
 
         @savefig plotting_matplotlib_barh_1D_custom_yaxis_label.png
         data["grade"].barh().set_ylabel("Custom Y Axis")
-
-_____

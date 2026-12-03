@@ -647,6 +647,3 @@ Text
 
         @savefig plotting_matplotlib_line_custom_yaxis_label.png
         data["Asia"].plot(ts = "date").set_ylabel("Custom Y Axis")
-
-_____
-

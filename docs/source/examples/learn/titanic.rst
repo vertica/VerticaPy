@@ -155,7 +155,7 @@ We'll revisit this problem later. For now, let's drop the columns that don't aff
 
     titanic.drop(["body", "home.dest", "embarked", "ticket"])
     titanic["cabin"].str_slice(1, 1)["name"].str_extract(
-            ' ([A-Za-z]+)\.')["boat"].fillna(
+            r' ([A-Za-z]+)\.')["boat"].fillna(
             method = "0ifnull"
     )["cabin"].fillna("No Cabin")
 
@@ -165,7 +165,7 @@ We'll revisit this problem later. For now, let's drop the columns that don't aff
 
     titanic.drop(["body", "home.dest", "embarked", "ticket"])
     res = titanic["cabin"].str_slice(1, 1)["name"].str_extract(
-            ' ([A-Za-z]+)\.')["boat"].fillna(
+            r' ([A-Za-z]+)\.')["boat"].fillna(
             method = "0ifnull"
     )["cabin"].fillna("No Cabin")
     html_file = open("SPHINX_DIRECTORY/figures/examples_titanic_table_drop_clean.html", "w")

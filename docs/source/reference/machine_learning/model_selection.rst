@@ -4,10 +4,6 @@
 Model Selection
 ================
 
-
-
-______
-
 Model Validation
 -----------------
 
@@ -74,7 +70,3 @@ Statistical Tests
 -------------------
 
 See :ref:`api.stats`.
-
-
-
-

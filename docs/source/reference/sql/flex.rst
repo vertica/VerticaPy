@@ -4,8 +4,6 @@
 Flex Tables
 ==============
 
-______
-
 
 .. currentmodule:: verticapy.sql
 

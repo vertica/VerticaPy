@@ -174,11 +174,11 @@ Colors
         
         model.plot_voronoi(colors = ["red", "blue"])
 
-    .. .. ipython:: python
-    ..     :suppress:
+    .. ipython:: python
+        :suppress:
 
-    ..     fig = model.plot_voronoi(colors = ["red", "blue"])
-    ..     fig.write_html("figures/plotting_plotly_plot_voronoi_custom_color_1.html")
+        fig = model.plot_voronoi(colors = ["red", "blue"])
+        fig.write_html("figures/plotting_plotly_plot_voronoi_custom_color_1.html")
 
     .. raw:: html
         :file: SPHINX_DIRECTORY/figures/plotting_plotly_plot_voronoi_custom_color_1.html
@@ -283,8 +283,3 @@ Text
 
     .. raw:: html
         :file: SPHINX_DIRECTORY/figures/plotting_plotly_plot_voronoi_custom_y_title.html
-
-
-
-_____
-

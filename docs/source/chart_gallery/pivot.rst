@@ -624,6 +624,3 @@ Text
 
         @savefig plotting_matplotlib_pivot_custom_xaxis_label.png
         data.pivot_table(columns = ["category1", "category2"]).set_xlabel("Custom X Axis")
-
-_____
-

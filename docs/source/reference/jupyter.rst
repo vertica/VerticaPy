@@ -25,6 +25,3 @@ SQL Magic
    :toctree: ../api/
 
    sql_magic
-
-
-____

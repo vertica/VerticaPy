@@ -4,8 +4,6 @@
 Utilities
 ==============
 
-______
-
 
 
 Create New Relations
@@ -86,6 +84,3 @@ Table Information
    .. tablesample
    .. readSQL
    .. vDataFrameSQL
-
-______
-

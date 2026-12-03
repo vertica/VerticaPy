@@ -431,6 +431,3 @@ Text
 
         @savefig plotting_matplotlib_contour_custom_xaxis_label.png
         data.contour(columns = ["x", "y"], func = f).set_xlabel("Custom X Axis")
-
-_____
-

@@ -4,8 +4,6 @@
 Ensemble
 =============
 
-______
-
 
 Base Class
 --------------
@@ -208,5 +206,3 @@ Isolation Forest
    :toctree: ../../../api/
 
    IsolationForest.object_type
-
-____

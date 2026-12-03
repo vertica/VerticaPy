@@ -82,7 +82,10 @@ Regression
         table+= double_separators
         tols = dict(sorted(tols.items()))
         for key in tols.keys():
-            table+= f"| {key}" + " " * (first_col_dashes-len(str(key))-1)
+            metric = str(key)
+            if metric.endswith("_"):
+                metric = f"``{metric}``"
+            table+= f"| {metric}" + " " * (first_col_dashes-len(metric)-1)
             table+= f"| {tols[key][0]}" + " " * (second_col_dashes-len(str(tols[key][0]))-1) 
             table+= f"| {tols[key][1]}" + " " * (third_col_dashes-len(str(tols[key][1]))-1) + "|\n"
             table+= separators

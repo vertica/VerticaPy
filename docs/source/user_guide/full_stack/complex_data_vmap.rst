@@ -72,8 +72,23 @@ Let's try both:
 .. ipython:: python
     :suppress:
 
+    import warnings
     from verticapy.datasets import load_laliga
-    data = load_laliga()
+
+    # FJSONParser can report keys outside the fixed ROW schema.
+    # Allow only this known warning when loading the demo dataset.
+    with warnings.catch_warnings():
+        warnings.filterwarnings(
+            "ignore",
+            message=(
+                r"WARNING 10596:.*FJSONParser.*"
+                r"Data source contained keys which did not match table schema"
+            ),
+            category=UserWarning,
+            module=r"vertica_python\.vertica\.connection",
+        )
+        data = load_laliga()
+
     res = data.head(100)
     html_file = open("SPHINX_DIRECTORY/figures/ug_fs_complex_data.html", "w")
     html_file.write(res._repr_html_())

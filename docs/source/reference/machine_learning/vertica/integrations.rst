@@ -4,9 +4,6 @@
 Integrations
 ================
 
-
-______
-
 TensorFlow
 ~~~~~~~~~~~
 

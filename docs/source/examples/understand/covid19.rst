@@ -47,7 +47,7 @@ Let's create a Virtual DataFrame of the dataset. The dataset is available `here 
 
     covid19 = vp.read_csv("SPHINX_DIRECTORY/source/_static/website/examples/data/covid19/deaths.csv")
     res = covid19.head(10)
-    html_file = open("SPHINX_DIRECTORY/figures/examples_commodities_table_head.html", "w")
+    html_file = open("SPHINX_DIRECTORY/figures/examples_covid19_table_head.html", "w")
     html_file.write(res._repr_html_())
     html_file.close()
 

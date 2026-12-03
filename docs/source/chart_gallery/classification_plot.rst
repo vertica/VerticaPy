@@ -562,6 +562,3 @@ Text
 
         @savefig plotting_matplotlib_svc_2d_plot_custom_yaxis_label.png
         model_svc_2d.plot().set_ylabel("Custom Y Axis")
-
-_____
-

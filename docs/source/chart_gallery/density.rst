@@ -696,6 +696,3 @@ Text
 
         @savefig plotting_matplotlib_density_custom_yaxis_label.png
         data["score1"].density().set_ylabel("Custom Y Axis")
-
-_____
-

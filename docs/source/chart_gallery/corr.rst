@@ -538,6 +538,3 @@ Text
 
         @savefig plotting_matplotlib_corr_custom_xaxis_label.png
         data.corr(method = "pearson").set_xlabel("Custom X Axis")
-
-_____
-

@@ -194,7 +194,7 @@ We can extract the five main actors for each movie with regular expressions.
     html_file.close()
 
 .. raw:: html
-    :file: SPHINX_DIRECTORY/figures/examplexamples_movies_describe_actorses_movies_search_votes.html
+    :file: SPHINX_DIRECTORY/figures/examples_movies_describe_actors.html
 
 By aggregating the data, we can find the number of actors and the number of votes by actor. 
 We can then normalize the data using the min-max method and quantify the notoriety of the actors.
@@ -897,7 +897,7 @@ Let's compute the :py:func:`~verticapy.machine_learning.model_selection.elbow` c
     elbow_chart = elbow(
         filmtv_movies_complete,
         predictors,
-        n_cluster = (1, 60),
+        n_cluster = (1, 30),
         show = True
     )
 

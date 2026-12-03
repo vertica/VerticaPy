@@ -6,10 +6,6 @@ ML Ops
 
 
 
-______
-
-
-
 Model Versioning
 -----------------
 
@@ -42,9 +38,6 @@ ______
 Model Tracking
 -----------------
 
-.. autoclass:: verticapy.mlops.
-    :members:
-
 .. currentmodule:: verticapy.mlops
    
 .. autosummary::
@@ -65,6 +58,3 @@ Model Tracking
    vExperiment.list_models
    vExperiment.load_best_model
    vExperiment.plot
-
-
-    

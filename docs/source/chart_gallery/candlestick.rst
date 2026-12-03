@@ -593,6 +593,3 @@ Text
 
         @savefig plotting_matplotlib_candlestick_custom_yaxis_label.png
         data["population"].candlestick(ts = "date").set_ylabel("Custom Y Axis")
-
-_____
-

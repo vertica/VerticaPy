@@ -404,6 +404,3 @@ Text
 
         @savefig plotting_matplotlib_tsa_plot_custom_yaxis_label.png
         model.plot(data, "date", "passengers", npredictions = 20, start = 140).set_ylabel("Custom Y Axis")
-
-_____
-

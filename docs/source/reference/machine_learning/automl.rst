@@ -4,8 +4,6 @@
 Automated Machine Learning
 ===========================
 
-______
-
 
 
 AutoML
@@ -156,6 +154,3 @@ AutoDataPrep
    :toctree: ../../api/
 
    AutoDataPrep.object_type
-
-
-_____

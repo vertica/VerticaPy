@@ -4,8 +4,6 @@
 Datasets
 ==========
 
-______
-
 Datasets
 --------------------
 
@@ -54,4 +52,3 @@ Test Data
    datasets.load_dataset_cl
    datasets.load_dataset_num
    datasets.load_dataset_reg
-   

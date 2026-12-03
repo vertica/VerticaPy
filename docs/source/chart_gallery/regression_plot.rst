@@ -568,6 +568,3 @@ Text
 
         @savefig plotting_matplotlib_lr_plot_custom_yaxis_label.png
         model_lr.plot().set_ylabel("Custom Y Axis")
-
-_____
-

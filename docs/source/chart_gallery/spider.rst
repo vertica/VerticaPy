@@ -616,6 +616,3 @@ Text
 
         @savefig plotting_matplotlib_spider_custom_yaxis_label.png
         data["score1"].spider().set_ylabel("Custom Y Axis")
-
-_____
-

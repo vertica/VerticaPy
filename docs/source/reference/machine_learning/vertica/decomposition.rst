@@ -4,9 +4,6 @@
 Decomposition & Preprocessing
 ===================================
 
-
-______
-
 Decomposition
 --------------
 

@@ -584,6 +584,3 @@ Text
 
         @savefig plotting_matplotlib_range_custom_yaxis_label.png
         data["population1"].range_plot(ts = "date").set_ylabel("Custom Y Axis")
-
-_____
-

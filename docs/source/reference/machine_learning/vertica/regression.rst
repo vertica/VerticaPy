@@ -5,9 +5,6 @@ Regression
 ===============
 
 
-______
-
-
 Linear Models
 --------------
 
@@ -671,4 +668,3 @@ K-Nearest Neighbors Regressor (Beta)
 
    KNeighborsRegressor.object_type
 ______
-

@@ -90,5 +90,3 @@ In-memory Arrays
    :toctree: ../api/
 
    insert_into
-
-____

@@ -505,6 +505,3 @@ Text
 
         @savefig plotting_matplotlib_lof_2d_plot_custom_yaxis_label.png
         model_lof_2d.plot().set_ylabel("Custom Y Axis")
-
-_____
-

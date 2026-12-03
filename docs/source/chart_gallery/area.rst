@@ -737,6 +737,3 @@ Text
 
         @savefig plotting_matplotlib_area_custom_yaxis_label.png
         data["Asia"].plot(ts = "date", kind = "area").set_ylabel("Custom Y Axis")
-
-_____
-

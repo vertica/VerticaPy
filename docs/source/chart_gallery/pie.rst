@@ -879,5 +879,3 @@ Text
 
         @savefig plotting_matplotlib_pie_custom_title_label.png
         data["animal"].pie().set_title("Custom Title")
-
-____________

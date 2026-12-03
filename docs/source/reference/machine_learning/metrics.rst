@@ -6,10 +6,6 @@ Metrics
 
 
 
-______
-
-
-
 Regression
 ---------------
 
@@ -77,11 +73,3 @@ Classification
 
 
    .. average_precision_score
-   
-
-
-
-
-______
-
-

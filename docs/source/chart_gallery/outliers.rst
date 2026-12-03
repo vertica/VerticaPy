@@ -485,6 +485,3 @@ Text
 
         @savefig plotting_matplotlib_outliers_2d_plot_custom_yaxis_label.png
         data.outliers_plot(columns = ["x", "y"], ).set_ylabel("Custom Y Axis")
-
-_____
-

@@ -940,6 +940,3 @@ Text
 
         @savefig plotting_matplotlib_scatter_custom_yaxis_label.png
         data.scatter(columns = ["x", "y"]).set_ylabel("Custom Y Axis")
-
-_____
-

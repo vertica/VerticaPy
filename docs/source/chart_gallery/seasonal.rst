@@ -234,7 +234,7 @@ To create a seasonal decomposition plot, we must visualize the primary time seri
         plt.savefig("figures/plotting_matplotlib_seasonal.png")
 
 
-    .. image:: ../../../../docs/figures/plotting_matplotlib_seasonal.png
+    .. image:: ../../figures/plotting_matplotlib_seasonal.png
         :width: 100%
         :align: center
 
