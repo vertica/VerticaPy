@@ -36,6 +36,8 @@ Prerequisite
 
 VerticaPy runs with Python 3.9 or higher. You can install Python directly from their `website <https://www.python.org/downloads>`_ .
 
+Starting with VerticaPy 1.2.0, Python 3.9, 3.10, 3.11, 3.12, 3.13 and 3.14 are officially supported, including NumPy 2 and pandas 3.
+
 
 **Jupyter Lab**
 

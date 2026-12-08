@@ -69,3 +69,95 @@ class TestPandasExtended:
             current_cursor().execute(
                 f"drop table if exists public.{random_name}"
             ).fetchall()
+
+    @pytest.mark.parametrize("dtype", ["object", "string"])
+    def test_read_pandas_text_round_trip(self, dtype, tmp_path):
+        """
+        Text columns must be ingested unchanged whether pandas stores them
+        as 'object' or with its string dtype (the default for text in
+        pandas >= 3.0).
+        """
+        values = [
+            "plain",
+            "",
+            "  leading",
+            "trailing  ",
+            "  ",
+            "line\nbreak",
+            "carriage\r\nreturn",
+            "café 雪",
+            "\x01inside delimiter",
+            "record\x02 terminator",
+            "back\\slash",
+            '"quoted"',
+            'embedded "quote"',
+            "inside\x17value",
+            "\x17\x17",
+            "\x17,before comma",
+            '\x17"before quote',
+            "\x17at beginning",
+            "at end\x17",
+            '""',
+            "NULL",
+            "00123",
+            None,
+        ]
+        pandas_df = pandas.DataFrame(
+            {
+                "id": list(range(len(values))),
+                "txt": pandas.Series(values, dtype=dtype),
+            }
+        )
+        vdf = read_pandas(pandas_df, temp_path=str(tmp_path))
+        result = [row[0] for row in vdf.sort("id")[["txt"]].to_list()]
+        assert result == [None if value == "" else value for value in values]
+
+    @pytest.mark.parametrize("dtype", ["object", "string"])
+    def test_read_pandas_insert_text_round_trip(self, dtype, schema_loader, tmp_path):
+        """
+        Text escaping must preserve values when inserting into an existing
+        table.
+        """
+        values = [
+            "plain",
+            "",
+            "  leading",
+            "café 雪",
+            "\x01inside delimiter",
+            "record\x02 terminator",
+            '"quoted"',
+            'embedded "quote"',
+            "back\\slash",
+            "trailing\\",
+            'escaped \\"quote',
+            "inside\x17value",
+            "\x17\x17",
+            "\x17,before comma",
+            '\x17"before quote',
+            "\x17at beginning",
+            "at end\x17",
+            None,
+        ]
+        pandas_df = pandas.DataFrame(
+            {
+                "id": list(range(len(values))),
+                "txt": pandas.Series(values, dtype=dtype),
+            }
+        )
+        name = f"read_pandas_insert_{dtype}"
+        drop(f"{schema_loader}.{name}")
+        current_cursor().execute(
+            f"CREATE TABLE {schema_loader}.{name} (id INT, txt VARCHAR(100))"
+        )
+        try:
+            vdf = read_pandas(
+                pandas_df,
+                name=name,
+                schema=schema_loader,
+                insert=True,
+                temp_path=str(tmp_path),
+            )
+            result = [row[0] for row in vdf.sort("id")[["txt"]].to_list()]
+        finally:
+            drop(f"{schema_loader}.{name}")
+        assert result == [None if value == "" else value for value in values]

@@ -1,9 +1,11 @@
 tqdm
-# pandas 3.0 removed Series.ravel and returns pyarrow-backed ``str`` columns from
-# ``to_pandas()`` (breaking arithmetic on string columns in the test suite).
-# Pin to the 2.x line until the tests are migrated to the pandas 3.0 API.
-pandas<3
-pytest
+# The pandas major version (2.x by default, 3.x with the "pandas3" factor)
+# is selected in tox.ini.
+pandas
+# pytest 9 rejects pytest.approx() on non-numeric values (str/None) and on
+# nested containers, which the test suite relies on. Pin to the 8.x line until
+# those assertions are migrated.
+pytest<9
 pytest-timeout
 pytest-cov
 parameterized
