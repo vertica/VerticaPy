@@ -1,0 +1,5 @@
+{% extends "!page.html" %}
+
+{% block announcement %}
+  {{ theme_announcement | replace("__VERTICAPY_HOME__", pathto(master_doc)) | safe }}
+{% endblock %}
