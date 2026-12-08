@@ -379,9 +379,7 @@ def read_pandas(
                     )
             for c in str_cols:
                 values = tmp_df[c]
-                values = values.str.replace(
-                    _CSV_ESCAPE, _CSV_ESCAPE * 2, regex=False
-                )
+                values = values.str.replace(_CSV_ESCAPE, _CSV_ESCAPE * 2, regex=False)
                 values = values.str.replace('"', _CSV_ESCAPE + '"', regex=False)
                 tmp_df[c] = ('"' + values + '"').replace('""', "")
             for c in null_columns:
