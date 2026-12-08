@@ -1,0 +1,14 @@
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-announcement-text);
+  text-decoration: none;
+}
+
+.header-brand-logo {
+  display: inline-block;
+  width: 125px;
+  height: 34px;
+  background: white url("../vertica-rocket.png") center no-repeat;
+}

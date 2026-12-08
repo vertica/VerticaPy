@@ -59,7 +59,7 @@ To learn more about the Vertica database, check out the `Vertica Official Websit
 If you already have Vertica installed, you can skip this step. Otherwise, you have some options for trying out Vertica for free.
 
 - The easiest way to install Vertica is to use containers on Docker. You can find all the needed information `here <https://hub.docker.com/r/vertica/vertica-k8s>`_.
-- If you have a Linux machine, you can install Vertica Community Edition. Please see this `video <https://www.youtube.com/watch?v=D5SbzVVR_Ps&ab_channel=MicroFocusisnowOpenText>`_.
+- If you have a Linux machine, you can install Vertica Community Edition. Please see this `video <https://www.youtube.com/watch?v=D5SbzVVR_Ps>`_.
 - If you don't have a Linux machine, you can use the Vertica Community Edition VM. In this case, follow the instructions of the `Vertica Community Edition Virtual Machine Installation Guide <https://www.vertica.com/docs/VMs/Vertica_CE_VM_Download_and_Startup_Instructions.pdf>`_.
 
 .. hint::
