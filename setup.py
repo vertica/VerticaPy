@@ -38,6 +38,7 @@ setuptools.setup(
     python_requires=">=3.9",
     install_requires=[
         "graphviz>=0.9.0",
+        "ipython>=7.0.0",
         "matplotlib>=3.5.2",
         "numpy>=1.11.0",
         "pandas>=0.23.0",
@@ -67,6 +68,8 @@ setuptools.setup(
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
         "Topic :: Database",
         "License :: OSI Approved :: Apache Software License",
         "Operating System :: OS Independent",

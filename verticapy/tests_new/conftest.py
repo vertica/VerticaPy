@@ -27,10 +27,12 @@ import pytest
 from scipy.special import erfinv
 import numpy as np
 import pandas as pd
+import vertica_python
 
 # VerticaPy
 import verticapy
 from verticapy import drop
+from verticapy.connection.global_connection import get_global_connection
 from verticapy.datasets import (
     load_titanic,
     load_iris,
@@ -46,8 +48,24 @@ from verticapy.datasets import (
     load_world,
 )
 from verticapy.core.vdataframe.base import vDataFrame
+from verticapy.tests.base import VerticaPyTestBase
 
 DUMMY_TEST_SIZE = 100
+
+
+def _connect_if_needed():
+    """
+    Connects with the VP_TEST_* settings when no connection exists yet,
+    e.g. when only tests from this directory are selected.
+    """
+    conn = get_global_connection().get_connection()
+    if conn and not conn.closed():
+        return
+    # pylint: disable-next=protected-access
+    conn_info = VerticaPyTestBase._load_test_config(
+        ["host", "port", "user", "password", "database"]
+    )
+    verticapy.set_connection(vertica_python.connect(**conn_info))
 
 
 @pytest.fixture(name="schema_loader", scope="session", autouse=True)
@@ -55,6 +73,7 @@ def load_test_schema():
     """
     Create a schema with a random name for test
     """
+    _connect_if_needed()
     alphabet = string.ascii_letters
     random_string = "".join(random.choice(alphabet) for i in range(4))
     schema_name = f"test_{random_string}"
