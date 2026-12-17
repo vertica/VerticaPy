@@ -109,7 +109,9 @@ class TestPandasExtended:
             }
         )
         vdf = read_pandas(pandas_df, temp_path=str(tmp_path))
-        result = [row[0] for row in vdf.sort("id")[["txt"]].to_list()]
+        # Selecting columns after sort() drops the ORDER BY from the final
+        # query, so sort the full relation and read the "txt" field.
+        result = [row[1] for row in vdf.sort("id").to_list()]
         assert result == [None if value == "" else value for value in values]
 
     @pytest.mark.parametrize("dtype", ["object", "string"])
@@ -157,7 +159,7 @@ class TestPandasExtended:
                 insert=True,
                 temp_path=str(tmp_path),
             )
-            result = [row[0] for row in vdf.sort("id")[["txt"]].to_list()]
+            result = [row[1] for row in vdf.sort("id").to_list()]
         finally:
             drop(f"{schema_loader}.{name}")
         assert result == [None if value == "" else value for value in values]
