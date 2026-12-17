@@ -18,6 +18,7 @@ ____
 
 .. toctree::
 
+  whats_new_v1_2_0
   whats_new_v1_1_0
 
   

@@ -26,6 +26,19 @@ from verticapy.machine_learning.vertica.feature_extraction.text import (
 from verticapy.tests_new.machine_learning.vertica import rel_abs_tol_map
 
 
+@pytest.fixture(scope="class", autouse=True)
+def load_tfidf_data(request, schema_loader):
+    """
+    Create the vDataFrame after the session connection fixture is ready.
+    """
+    request.cls.data = vp.vDataFrame(
+        {
+            "id": list(range(1, len(request.cls.documents) + 1)),
+            "values": request.cls.documents,
+        }
+    )
+
+
 class TestTFIDF:
     """
     test class for base TFIDF
@@ -42,13 +55,6 @@ class TestTFIDF:
         "An algorithm is a set of instructions designed to perform a specific task.",
         "Data preprocessing is an important step in preparing data for machine learning.",
     ]
-
-    data = vp.vDataFrame(
-        {
-            "id": (list(range(1, len(documents) + 1))),
-            "values": documents,
-        }
-    )
 
     def create_tfidf_model(
         self,

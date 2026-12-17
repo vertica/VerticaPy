@@ -11,11 +11,13 @@ jobs:
   # Reliable and visible per-version (does not need a live Vertica server).
   # ---------------------------------------------------------------------------
   build:
-    runs-on: ubuntu-latest
+    # Python 3.9 is not available on the Ubuntu 26.04 hosted runner
+    # (ubuntu-latest), so pin the image that still provides every version.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
       - name: Installing graphviz package
         run: sudo apt-get update && sudo apt-get install -y graphviz
@@ -28,9 +30,10 @@ jobs:
       - name: Install package and smoke-import (no live DB)
         run: |
           python -m pip install --upgrade pip
-          # verticapy imports IPython at top level (sql_magic), so it is needed
-          # for the import smoke test even though it is not in install_requires.
-          pip install . ipython
+          # Install only the declared requirements so a missing runtime
+          # dependency (e.g. IPython) makes the smoke import fail.
+          pip install .
+          pip check
           python -c "import verticapy; print('verticapy', verticapy.__version__)"
 
   # ---------------------------------------------------------------------------
@@ -57,8 +60,13 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # Full integration tests against a real Vertica deployed via the VerticaDB
-  # operator on KinD. Runs on a single Python version because the bring-up is
-  # heavy, and only when a license is available (the operator requires one).
+  # operator on KinD. It only runs when a license is available (the operator
+  # requires one). Matrix:
+  #   - 3.11: NumPy 1.x and pandas 2, with the TensorFlow-dependent tests.
+  #   - 3.13, 3.14: NumPy 2 and pandas 2 (full suite, no TensorFlow).
+  #   - 3.14 + pandas 3: the pandas-interoperability tests that already
+  #     support pandas 3 (the rest of the suite still computes its expected
+  #     values with pandas 2 semantics).
   # Marked non-blocking (continue-on-error) while the hosted-runner integration
   # is being stabilized -- remove `continue-on-error` once it is consistently
   # green so the tests gate merges again.
@@ -68,6 +76,44 @@ jobs:
     if: needs.license-check.outputs.run_licensed == 'true'
     runs-on: ubuntu-latest
     continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python-version: "3.11"
+            tox-env: py311
+          - python-version: "3.13"
+            tox-env: py313
+          - python-version: "3.14"
+            tox-env: py314
+          - python-version: "3.14"
+            tox-env: py314-pandas3
+            tox-args: >-
+              verticapy/tests_new/core/parsers
+              verticapy/tests_new/core/tablesample
+              verticapy/tests_new/core/vdataframe/test_correlation.py
+              verticapy/tests_new/core/vdataframe/test_encoding.py
+              verticapy/tests_new/core/vdataframe/test_io.py
+              verticapy/tests_new/core/vdataframe/test_join_union_sort.py
+              verticapy/tests_new/core/vdataframe/test_machine_learning.py
+              verticapy/tests_new/core/vdataframe/test_miscellaneous.py
+              verticapy/tests_new/core/vdataframe/test_pivot.py
+              verticapy/tests_new/core/vdataframe/test_plotting.py
+              verticapy/tests_new/core/vdataframe/test_scaler.py
+              verticapy/tests_new/core/vdataframe/test_text.py
+              verticapy/tests_new/machine_learning/metrics
+              verticapy/tests_new/machine_learning/vertica/test_linear_model.py
+              verticapy/tests_new/machine_learning/vertica/test_tfidf.py
+              verticapy/tests_new/performance/vertica/collection
+              verticapy/tests_new/performance/vertica/test_qprof.py
+              verticapy/tests_new/plotting/highcharts/test_highcharts_bar.py
+              verticapy/tests_new/plotting/highcharts/test_highcharts_barh.py
+              verticapy/tests_new/plotting/matplotlib/test_matplotlib_bar.py
+              verticapy/tests_new/plotting/matplotlib/test_matplotlib_barh.py
+              verticapy/tests_new/plotting/matplotlib/test_matplotlib_pie.py
+              verticapy/tests_new/plotting/plotly/test_plotly_bar.py
+              verticapy/tests_new/plotting/plotly/test_plotly_barh.py
+              verticapy/tests_new/plotting/plotly/test_plotly_pie.py
     steps:
       # ---------------------------
       # Checkout and setup
@@ -76,10 +122,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y graphviz
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Set up Python 3.11
+      - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
 
       # ---------------------------
       # Kubernetes (KinD) + Helm setup
@@ -360,7 +406,7 @@ jobs:
           # Server-side writable directory for shapefile export tests (to_shp).
           export VP_TEST_SHP_DIR=/vertica-export/
 
-          tox -e py311
+          tox -e ${{ matrix.tox-env }} -- ${{ matrix.tox-args }}
 
       # ---------------------------
       # Teardown

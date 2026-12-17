@@ -144,6 +144,9 @@ Examples of running tests:
   # e.g.: Run the test `test_vDF_append` under `test_vDF_combine_join_sort.py` on the python versions 3.7 and 3.8
   tox -e py37,py38 -- verticapy/tests/vDataFrame/test_vDF_combine_join_sort.py::TestvDFCombineJoinSort::test_vDF_append
 
+  # Run tests with pandas 3 instead of the default pandas 2 (Python 3.11 or later):
+  tox -e py314-pandas3 -- verticapy/tests_new/core/parsers
+
 
 The arguments after the `--` will be substituted everywhere where you specify `{posargs}` in your test *commands* of
 `tox.ini`, which are sent to pytest. See `pytest --help` to see all arguments you can specify after the `--`.

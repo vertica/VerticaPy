@@ -286,6 +286,26 @@ class TestCorrelation:
         )
         assert vpy_res == pytest.approx(py_res, rel=_rel_tol, abs=_abs_tol)
 
+    def test_corr_focus_nan_sorted_last(self, titanic_vd):
+        """
+        test function - correlation vector ordering with a NaN coefficient
+        """
+        # corr("survived", "body") is NaN; this input order used to
+        # misplace it in the sorted vector.
+        columns = ["pclass", "survived", "age", "fare", "body", "sibsp", "parch"]
+        vpy_res = titanic_vd.corr(
+            columns=columns, method="pearson", focus="survived", show=False
+        )
+        assert vpy_res["index"] == [
+            '"survived"',
+            '"pclass"',
+            '"fare"',
+            '"parch"',
+            '"age"',
+            '"sibsp"',
+            '"body"',
+        ]
+
     @pytest.mark.parametrize(
         "method, py_func, _rel_tol, _abs_tol",
         [

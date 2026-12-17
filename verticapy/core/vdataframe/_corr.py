@@ -694,7 +694,9 @@ class vDFCorr(vDFEncode):
                     ]
         matrix = [np.nan if isinstance(x, NoneType) else x for x in matrix]
         data = [(cols[i], float(matrix[i])) for i in range(len(matrix))]
-        data.sort(key=lambda tup: abs(tup[1]), reverse=True)
+        # NaN has no ordering, so rank it last to keep the result
+        # independent of the input column order.
+        data.sort(key=lambda tup: (not math.isnan(tup[1]), abs(tup[1])), reverse=True)
         cols = [x[0] for x in data]
         matrix = np.array([[x[1] for x in data]])
         if show:

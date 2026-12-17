@@ -33,6 +33,11 @@ from verticapy.core.parsers.csv import read_csv
 from verticapy.core.vdataframe.base import vDataFrame
 
 
+_CSV_DELIMITER = "\001"
+_CSV_ESCAPE = "\027"
+_CSV_RECORD_TERMINATOR = "\002"
+
+
 @save_verticapy_logs
 def read_pandas(
     df: pd.DataFrame,
@@ -338,9 +343,12 @@ def read_pandas(
         for c in df.columns:
             if isinstance(df[c].first_valid_index(), NoneType):
                 null_columns += [c]
-            elif df[c].dtype == object and isinstance(
-                df[c].loc[df[c].first_valid_index()], str
-            ):
+            elif (
+                # pandas >= 3.0 infers a dedicated string dtype for text
+                # columns instead of 'object', so both must be accepted.
+                df[c].dtype == object
+                or isinstance(df[c].dtype, getattr(pd, "StringDtype", ()))
+            ) and isinstance(df[c].loc[df[c].first_valid_index()], str):
                 str_cols += [c]
         if len(df.columns) == len(null_columns):
             names = ", ".join([f"NULL AS {quote_ident(col)}" for col in df.columns])
@@ -358,10 +366,24 @@ def read_pandas(
             return vDataFrame(q)
         if len(str_cols) > 0 or len(null_columns) > 0:
             tmp_df = df.copy()
+            # Encode text for the COPY escape character before CSV escaping.
+            for c in tmp_df.columns:
+                if c not in str_cols and (
+                    tmp_df[c].dtype == object
+                    or isinstance(tmp_df[c].dtype, pd.CategoricalDtype)
+                ):
+                    tmp_df[c] = tmp_df[c].map(
+                        lambda value: value.replace(_CSV_ESCAPE, _CSV_ESCAPE * 2)
+                        if isinstance(value, str)
+                        else value
+                    )
             for c in str_cols:
-                tmp_df[c] = '"' + tmp_df[c].str.replace('"', '""') + '"'
+                values = tmp_df[c]
+                values = values.str.replace(_CSV_ESCAPE, _CSV_ESCAPE * 2, regex=False)
+                values = values.str.replace('"', _CSV_ESCAPE + '"', regex=False)
+                tmp_df[c] = ('"' + values + '"').replace('""', "")
             for c in null_columns:
-                tmp_df[c] = '""'
+                tmp_df[c] = ""
             clear = True
         else:
             tmp_df = df
@@ -370,19 +392,24 @@ def read_pandas(
             path,
             index=False,
             quoting=csv.QUOTE_NONE,
-            escapechar="\027",
-            sep="\001",
-            lineterminator="\002",
+            # pandas >= 3.0 escapes the quotechar even with QUOTE_NONE, which
+            # would turn the enclosing quotes added above into literal data.
+            quotechar=None,
+            escapechar=_CSV_ESCAPE,
+            sep=_CSV_DELIMITER,
+            lineterminator=_CSV_RECORD_TERMINATOR,
         )
 
         if len(str_cols) > 0 or len(null_columns) > 0:
-            # to_csv is adding an undesired special character
-            # we remove it
-            logging.debug(f"Replacing undesired characters in" f" csv file {path}")
-            with open(path, "r", encoding="utf-8") as f:
+            logging.debug(f"Removing CSV writer escaping from file {path}")
+            # newline="" keeps carriage returns inside values unchanged.
+            with open(path, "r", encoding="utf-8", newline="") as f:
                 filedata = f.read()
-            filedata = filedata.replace(",", ",").replace('""', "")
-            with open(path, "w", encoding="utf-8") as f:
+            # Undo the CSV writer's escaping of our COPY-escaped quotes.
+            # Remove the CSV writer's escape layer, retaining the COPY
+            # escapes added above and those needed for delimiters/newlines.
+            filedata = filedata.replace(_CSV_ESCAPE * 2, _CSV_ESCAPE)
+            with open(path, "w", encoding="utf-8", newline="") as f:
                 f.write(filedata)
         if insert:
             input_relation = format_schema_table(schema, name)
@@ -394,12 +421,12 @@ def read_pandas(
                     COPY {input_relation}
                     ({tmp_df_columns_str}) 
                     FROM LOCAL '{path}' 
-                    DELIMITER '\001' 
+                    DELIMITER '{_CSV_DELIMITER}'
                     NULL ''
                     ENCLOSED BY '\"' 
-                    ESCAPE AS '\\' 
+                    ESCAPE AS '{_CSV_ESCAPE}'
                     SKIP 1
-                    RECORD TERMINATOR '\002'
+                    RECORD TERMINATOR '{_CSV_RECORD_TERMINATOR}'
                     {abort_str};"""
             logging.debug(f"Copy statement is: {sql_string}")
             _executeSQL(
@@ -414,9 +441,9 @@ def read_pandas(
                 dtype=dtype,
                 temporary_local_table=True,
                 parse_nrows=parse_nrows,
-                sep="\001",
-                record_terminator="\002",
-                escape="\027",
+                sep=_CSV_DELIMITER,
+                record_terminator=_CSV_RECORD_TERMINATOR,
+                escape=_CSV_ESCAPE,
             )
         else:
             vdf = read_csv(
@@ -426,9 +453,9 @@ def read_pandas(
                 schema=schema,
                 temporary_local_table=False,
                 parse_nrows=parse_nrows,
-                sep="\001",
-                record_terminator="\002",
-                escape="\027",
+                sep=_CSV_DELIMITER,
+                record_terminator=_CSV_RECORD_TERMINATOR,
+                escape=_CSV_ESCAPE,
             )
     finally:
         try:
