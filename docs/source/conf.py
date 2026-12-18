@@ -248,14 +248,14 @@ html_theme_options = {
     "footer_icons": [
         {
             "name": "Privacy Policy",
-            "url": "https://www.opentext.com/about/privacy",
+            "url": "https://www.rocketsoftware.com/en-us/legal/privacy-policy",
             "html": "Privacy Policy",
             "class": "bottom_buttons",
         },
         {
-            "name": "Cookies Policy",
-            "url": "https://www.opentext.com/about/cookie-policy",
-            "html": "Cookies Policy",
+            "name": "Cookie Notice",
+            "url": "https://www.rocketsoftware.com/en-us/legal/cookie-notice",
+            "html": "Cookie Notice",
             "class": "bottom_buttons",
         },
     ],
