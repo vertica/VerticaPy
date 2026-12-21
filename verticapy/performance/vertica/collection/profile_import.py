@@ -14,6 +14,7 @@ OR CONDITIONS OF ANY KIND, either express or implied.
 See the  License for the specific  language governing
 permissions and limitations under the License.
 """
+import contextlib
 import datetime
 import json
 import logging
@@ -336,7 +337,40 @@ class ProfileImport:
             return
         raise ProfileImportError(message)
 
+    @contextlib.contextmanager
+    def _gmt_session_time_zone(self):
+        """
+        Sets the session time zone to GMT while loading and then restores it.
+
+        The ``timestamptz`` values in the sample bundles are timezone-naive.
+        pandas writes them to the CSV without an offset, so COPY would read
+        them in the session time zone. They are treated as GMT/UTC instead;
+        timezone-aware values keep their offset.
+
+        If loading fails, its exception is kept and a failure to restore the
+        time zone is only logged. Otherwise a restore failure is raised.
+        """
+        original_tz = _executeSQL("SHOW TIMEZONE;", method="fetchrow")[1]
+        escaped_tz = str(original_tz).replace("'", "''")
+        restore_sql = f"SET TIME ZONE TO '{escaped_tz}';"
+        _executeSQL("SET TIME ZONE TO 'GMT';")
+        try:
+            yield
+        except BaseException:
+            try:
+                _executeSQL(restore_sql)
+            except Exception as e:
+                self.logger.warning(
+                    f"Could not restore the session time zone to {original_tz}: {e}"
+                )
+            raise
+        _executeSQL(restore_sql)
+
     def _load_vdataframes(self, unpack_dir: Path, version: BundleVersion) -> None:
+        with self._gmt_session_time_zone():
+            self._copy_parquet_files(unpack_dir, version)
+
+    def _copy_parquet_files(self, unpack_dir: Path, version: BundleVersion) -> None:
         unpacked_files = set([x for x in unpack_dir.iterdir()])
 
         all_tables = getAllCollectionTables(
