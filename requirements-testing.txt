@@ -3,7 +3,9 @@ tqdm
 # ``to_pandas()`` (breaking arithmetic on string columns in the test suite).
 # Pin to the 2.x line until the tests are migrated to the pandas 3.0 API.
 pandas<3
-pytest
+# pytest 9.2 made pytest.approx() reject None/str/nested-dict expected values,
+# which the test suite relies on.
+pytest<9.2
 pytest-timeout
 pytest-cov
 parameterized
@@ -23,4 +25,5 @@ statsmodels
 bs4
 ipywidgets
 requests
-pyarrow
+# pyarrow>=26 requires NumPy>=2, which conflicts with tensorflow 2.15 (numpy<2).
+pyarrow<26
