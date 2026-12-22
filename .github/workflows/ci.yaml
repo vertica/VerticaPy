@@ -11,7 +11,8 @@ jobs:
   # Reliable and visible per-version (does not need a live Vertica server).
   # ---------------------------------------------------------------------------
   build:
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04) has no Python 3.9 build for setup-python
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
