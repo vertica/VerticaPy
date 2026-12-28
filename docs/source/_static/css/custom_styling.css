@@ -1004,8 +1004,11 @@ article, article .align-default {
 /* Website related */
 
 .member-pics-card {
-  height: 365px; /* Set your desired height */
-  overflow: hidden; /* Ensure content doesn't overflow */
+  /* Grow with the content (long titles wrap to two lines) while keeping all
+     cards in a grid row the same height. */
+  min-height: 365px;
+  height: 100%;
+  overflow: hidden;
 }
 
 .custom-class-img-top-index-page{

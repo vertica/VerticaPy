@@ -92,7 +92,7 @@ Do not forget to use " ` ` " (without space in between) to show VerticaPy object
 Parameters
 ------------
 
-Next, we need to add the details of the parameters in the Parameters heading. We can do this by writing "-------" underneath the Parameters heading.
+Next, we need to add the details of the parameters under a ``Parameters`` heading. As with every section of a VerticaPy docstring, the heading is underlined with dashes (``----------``), following the `numpydoc <https://numpydoc.readthedocs.io/en/latest/format.html>`_ convention.
 
 For each parameter, we should also add the type of input along with the line explaining the parameter.
 
@@ -102,7 +102,7 @@ For example
 
     """
     Parameters
-    -----------
+    ----------
     x: integer
         x is the input
     """
@@ -114,11 +114,19 @@ For example
     x: integer
         x is the input
 
+.. note::
+
+    Always underline docstring headings such as ``Parameters``, ``Returns`` and
+    ``Examples`` with dashes, as shown in the code blocks on this page. The
+    **Output** previews use the ``.. rubric::`` directive only because a
+    section heading cannot be nested inside the indented preview; do not use
+    ``.. rubric::`` in docstrings.
+
 
 Returns
 ---------
 
-We simple write what the function returns using the Returns heading:
+We simply write what the function returns under a ``Returns`` heading, underlined in the same way:
 
 .. code-block:: python
 

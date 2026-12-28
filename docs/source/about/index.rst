@@ -17,7 +17,7 @@ Elevate Your Analytics Journey with VerticaPy's Expertise
 
         <div style="height: 20px;"></div>
 
-    .. image:: ../../../docs/source/_static/website/about_us/opentext-network-database-share-ico-48.svg
+    .. image:: ../../../docs/source/_static/website/about_us/about-in-database.svg
         :width: 10%
         :align: center
 
@@ -43,7 +43,7 @@ Elevate Your Analytics Journey with VerticaPy's Expertise
 
         <div style="height: 20px;"></div>
 
-    .. image:: ../../../docs/source/_static/website/about_us/opentext-process-maze-ico-48.svg
+    .. image:: ../../../docs/source/_static/website/about_us/about-ease-of-use.svg
         :width: 10%
         :align: center
 
@@ -69,7 +69,7 @@ Elevate Your Analytics Journey with VerticaPy's Expertise
 
         <div style="height: 20px;"></div>
 
-    .. image:: ../../../docs/source/_static/website/about_us/opentext-ai-ai-ico-48.svg
+    .. image:: ../../../docs/source/_static/website/about_us/about-advanced-analytics.svg
         :width: 10%
         :align: center
 
@@ -95,7 +95,7 @@ Elevate Your Analytics Journey with VerticaPy's Expertise
 
         <div style="height: 20px;"></div>
 
-    .. image:: ../../../docs/source/_static/website/about_us/opentext-performance-chart-line-bar-noaxis-ico-48.svg
+    .. image:: ../../../docs/source/_static/website/about_us/about-visualizations.svg
         :width: 10%
         :align: center
 
