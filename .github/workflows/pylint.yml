@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    # Python 3.9 is not available on the Ubuntu 26.04 hosted runner.
+    # Python 3.9 is unavailable on the Ubuntu 26.04 runner.
     runs-on: ubuntu-24.04
     strategy:
       matrix:
