@@ -22,10 +22,15 @@ when it starts with ``/``::
 import posixpath
 import urllib.parse
 
+# Sphinx and docutils are documentation build dependencies
+# (docs/requirements.txt) that the Pylint CI job does not install.
+# pylint: disable=import-error
 from docutils import nodes
 from docutils.parsers.rst import directives
 from sphinx import addnodes
 from sphinx.util.docutils import SphinxDirective
+
+# pylint: enable=import-error
 
 
 class pdf_embed(addnodes.download_reference):
