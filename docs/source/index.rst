@@ -7,7 +7,7 @@ Welcome to VerticaPy documentation
 .. raw:: html
 
    <div style="text-align: center;">
-     <a href="../../..">
+     <a href="index.html">
        <img src="_static/vp_logo.png" alt="Clickable Image" style="width: 20%;">
      </a>
    </div>
@@ -83,7 +83,8 @@ Vertica database using the Python programming language. Vertica is a high-perfor
     
       .. card:: Examples
           :img-top: _static/examples.svg
-          :link: ../../../examples/
+          :link: examples
+          :link-type: ref
           :text-align: center
           :class-card: custom-card-2
           :class-img-top: custom-class-img-top
@@ -110,14 +111,14 @@ Vertica database using the Python programming language. Vertica is a high-perfor
 
     .. grid-item::
     
-      .. card:: VerticaPy Website
+      .. card:: Rocket Vertica
           :img-top: _static/verticapy_website.svg
-          :link: ../../../
+          :link: https://www.rocketsoftware.com/en-us/products/vertica
           :text-align: center
           :class-card: custom-card-2
           :class-img-top: custom-class-img-top
 
-          The official VerticaPy website showcasing our success.
+          The official Rocket Vertica product page.
 
           +++
           Explore

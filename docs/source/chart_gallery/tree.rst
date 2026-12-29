@@ -97,25 +97,8 @@ VerticaPy provides the option to create various types of geospatial plots, inclu
         model.plot_tree(pic_path = "figures/plotting_graphviz_tree")
 
 
-    .. raw:: html
-        
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <title>PDF Viewer</title>
-            <style>
-                #pdf-embed {
-                    max-width: 800px; /* Set the maximum width */
-                    width: 100%; /* Make it responsive */
-                    min-height: 400px;
-                    height: auto; /* Maintain aspect ratio */
-                }
-            </style>
-        </head>
-        <body>
-            <embed id="pdf-embed" src="../../../../docs/figures/plotting_graphviz_tree.pdf"/>
-        </body>
-        </html>
+    .. pdf-embed:: ../../figures/plotting_graphviz_tree.pdf
+        :title: Graphviz tree plot
 
 
 
@@ -149,25 +132,8 @@ Example
         )
 
 
-    .. raw:: html
-        
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <title>PDF Viewer</title>
-            <style>
-                #pdf-embed-2 {
-                    max-width: 800px; /* Set the maximum width */
-                    width: 100%; /* Make it responsive */
-                    min-height: 400px;
-                    height: auto; /* Maintain aspect ratio */
-                }
-            </style>
-        </head>
-        <body>
-            <embed id="pdf-embed-2" src="../../../../docs/figures/plotting_graphviz_tree_custom.pdf"/>
-        </body>
-        </html>
+    .. pdf-embed:: ../../figures/plotting_graphviz_tree_custom.pdf
+        :title: Customized Graphviz tree plot
 
 
 .. hint:: In VerticaPy, when a model consists of multiple trees, you can utilize the `tree_id` parameter to access and analyze specific trees within the model.

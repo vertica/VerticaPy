@@ -7,7 +7,7 @@ Contribution Guidelines
 .. raw:: html
 
    <div style="text-align: center;">
-     <a href="../../../..">
+     <a href="../index.html">
        <img src="../_static/vp_logo.png" alt="Clickable Image" style="width: 20%;">
      </a>
    </div>

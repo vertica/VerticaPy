@@ -116,3 +116,14 @@ When moving or renaming a page:
 - Use absolute document names in toctrees (e.g. ``/user_guide/index``).
 - Keep its ``.. _label:`` unchanged so that ``:ref:`` links keep working.
 - Add a row to ``source/redirects.csv`` with the old and the new document name.
+
+## Embedding generated PDF figures
+
+Files referenced from a ``.. raw:: html`` block are not copied to ``build/html``. To embed a PDF generated during the build (e.g. a Graphviz tree written to ``figures/``), use the ``pdf-embed`` directive from ``source/_ext/pdf_embed.py``. The path is relative to the current ``.rst`` file, like for ``:download:``:
+
+```
+.. pdf-embed:: ../../figures/plotting_graphviz_tree.pdf
+    :title: Graphviz tree plot
+```
+
+Sphinx copies the PDF to ``build/html/_downloads/`` and writes a link relative to each page, so it keeps working when the HTML folder is moved or hosted. It warns if the PDF was not generated. A download link is written below the PDF for browsers that cannot display it; ``:title:`` (default: the file name) names the PDF in that link and for screen readers.

@@ -1,0 +1,6 @@
+/* PDF figures embedded with the pdf-embed directive (see _ext/pdf_embed.py) */
+.pdf-embed {
+  max-width: 800px;
+  width: 100%;
+  min-height: 400px;
+}

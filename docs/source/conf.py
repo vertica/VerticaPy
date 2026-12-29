@@ -198,6 +198,8 @@ import sys
 from datetime import date
 
 sys.path.insert(0, os.path.abspath(".."))
+# Local Sphinx extensions
+sys.path.insert(0, os.path.abspath("_ext"))
 
 
 project = "VerticaPy"
@@ -217,6 +219,7 @@ extensions = [
     "sphinx_design",
     "sphinx_copybutton",
     "sphinx.ext.graphviz",
+    "pdf_embed",
 ]
 
 templates_path = ["_templates"]
@@ -357,6 +360,7 @@ html_favicon = "_static/vp_logo.png"
 html_css_files = [
     "css/custom_styling.css",
     "css/rocket_branding.css",
+    "css/pdf_embed.css",
     "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/fontawesome.min.css",
     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/solid.min.css",
