@@ -7,7 +7,7 @@ Welcome to VerticaPy documentation
 .. raw:: html
 
    <div style="text-align: center;">
-     <a href="../../..">
+     <a href="index.html">
        <img src="_static/vp_logo.png" alt="Clickable Image" style="width: 20%;">
      </a>
    </div>
@@ -83,7 +83,8 @@ Vertica database using the Python programming language. Vertica is a high-perfor
     
       .. card:: Examples
           :img-top: _static/examples.svg
-          :link: ../../../examples/
+          :link: examples
+          :link-type: ref
           :text-align: center
           :class-card: custom-card-2
           :class-img-top: custom-class-img-top
@@ -110,14 +111,14 @@ Vertica database using the Python programming language. Vertica is a high-perfor
 
     .. grid-item::
     
-      .. card:: VerticaPy Website
+      .. card:: Rocket Vertica
           :img-top: _static/verticapy_website.svg
-          :link: ../../../
+          :link: https://www.rocketsoftware.com/en-us/products/vertica
           :text-align: center
           :class-card: custom-card-2
           :class-img-top: custom-class-img-top
 
-          The official VerticaPy website showcasing our success.
+          The official Rocket Vertica product page.
 
           +++
           Explore
@@ -214,16 +215,17 @@ Customer Testimonials
     :maxdepth: 1
     :titlesonly:
 
-    getting_started
-    connection
-    whats_new
-    contribution_guidelines
-    examples
-    api
-    chart_gallery
-    user_guide
-    user_defined_funcs
-    benchmarks
-    statistics
-    vertica_documentation
-    connectors
+    /getting_started/index
+    /getting_started/connection
+    /whats_new/index
+    /contributing/index
+    /examples/index
+    /reference/index
+    /chart_gallery/index
+    /user_guide/index
+    /user_guide/user_defined_functions
+    /benchmarks/index
+    /about/statistics
+    /about/vertica_documentation
+    /getting_started/integrations
+    /about/index

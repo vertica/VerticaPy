@@ -158,11 +158,13 @@ def process_content(content: str, replace_content: str):
 
 
 def get_ignore_file_names(folder_path: str) -> list:
-    # Get a list of all files in the folder
-    files = os.listdir(folder_path)
-
-    # Filter files with .rst extension
-    rst_files = [file for file in files if file.endswith(".rst")]
+    # Get the .rst files of the folder and of its hand-written sub-folders.
+    # The generated "api" folder is excluded so that its pages get a TOC.
+    rst_files = []
+    for dirpath, dirs, files in os.walk(folder_path):
+        if os.path.samefile(dirpath, folder_path):
+            dirs[:] = [d for d in dirs if d not in ("api", "_static", "_templates")]
+        rst_files += [file for file in files if file.endswith(".rst")]
 
     html_files = [file.replace(".rst", ".html") for file in rst_files]
     # Print the list of .rst files

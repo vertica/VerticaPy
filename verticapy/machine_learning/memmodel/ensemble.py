@@ -310,7 +310,7 @@ class RandomForestRegressor(Ensemble):
         detailed examples and
         customization options,
         please see
-        :ref:`chart_gallery.tree`_
+        :ref:`chart_gallery.tree`
     """
 
     # Properties.
@@ -660,7 +660,7 @@ class RandomForestClassifier(Ensemble, MulticlassClassifier):
         detailed examples and
         customization options,
         please see
-        :ref:`chart_gallery.tree`_
+        :ref:`chart_gallery.tree`
     """
 
     # Properties.
@@ -1048,7 +1048,7 @@ class XGBRegressor(Ensemble):
         detailed examples and
         customization options,
         please see
-        :ref:`chart_gallery.tree`_
+        :ref:`chart_gallery.tree`
     """
 
     # Properties.
@@ -1445,7 +1445,7 @@ class XGBClassifier(Ensemble, MulticlassClassifier):
         detailed examples and
         customization options,
         please see
-        :ref:`chart_gallery.tree`_
+        :ref:`chart_gallery.tree`
     """
 
     # Properties.
@@ -1846,7 +1846,7 @@ class IsolationForest(Ensemble):
         detailed examples and
         customization options,
         please see
-        :ref:`chart_gallery.tree`_
+        :ref:`chart_gallery.tree`
     """
 
     # Properties.

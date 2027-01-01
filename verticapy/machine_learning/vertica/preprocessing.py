@@ -1319,7 +1319,7 @@ class Scaler(Preprocessing):
         model.register("model_v1")
 
     Please refer to
-    :ref:`/notebooks/ml/model_tracking_versioning/index.ipynb`
+    :ref:`user_guide.machine_learning.model_tracking`
     for more details on model tracking and versioning.
 
     Model Exporting
@@ -1793,7 +1793,7 @@ class OneHotEncoder(Preprocessing):
         model.register("model_v1")
 
     Please refer to
-    :ref:`/notebooks/ml/model_tracking_versioning/index.ipynb`
+    :ref:`user_guide.machine_learning.model_tracking`
     for more details on model tracking and versioning.
 
     Model Exporting

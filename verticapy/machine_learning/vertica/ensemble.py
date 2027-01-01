@@ -943,7 +943,7 @@ class RandomForestRegressor(Regressor, RandomForest):
         model.register("model_v1")
 
     Please refer to
-    :ref:`/notebooks/ml/model_tracking_versioning/index.ipynb`
+    :ref:`user_guide.machine_learning.model_tracking`
     for more details on model
     tracking and versioning.
 
@@ -1628,7 +1628,7 @@ class XGBRegressor(Regressor, XGBoost):
         model.register("model_v1")
 
     Please refer to
-    :ref:`/notebooks/ml/model_tracking_versioning/index.ipynb`
+    :ref:`user_guide.machine_learning.model_tracking`
     for more details on model
     tracking and versioning.
 
@@ -2575,7 +2575,7 @@ class RandomForestClassifier(MulticlassClassifier, RandomForest):
         model.register("model_v1")
 
     Please refer to
-    :ref:`/notebooks/ml/model_tracking_versioning/index.ipynb`
+    :ref:`user_guide.machine_learning.model_tracking`
     for more details on model
     tracking and versioning.
 
@@ -3538,7 +3538,7 @@ class XGBClassifier(MulticlassClassifier, XGBoost):
         model.register("model_v1")
 
     Please refer to
-    :ref:`/notebooks/ml/model_tracking_versioning/index.ipynb`
+    :ref:`user_guide.machine_learning.model_tracking`
     for more details on model
     tracking and versioning.
 
@@ -4116,7 +4116,7 @@ class IsolationForest(Clustering, Tree):
         from their own contour plot. This visual representation aids in
         exploring predictions and gaining a deeper understanding of how
         these models perform in different scenarios. Please refer to
-        :ref:`chart_gallery.contour_plot` for more examples.
+        :ref:`chart_gallery.contour` for more examples.
 
     Parameter Modification
     ^^^^^^^^^^^^^^^^^^^^^^^
@@ -4144,7 +4144,7 @@ class IsolationForest(Clustering, Tree):
         model.register("model_v1")
 
     Please refer to
-    :ref:`/notebooks/ml/model_tracking_versioning/index.ipynb`
+    :ref:`user_guide.machine_learning.model_tracking`
     for more details on model
     tracking and versioning.
 

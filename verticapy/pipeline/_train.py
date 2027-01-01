@@ -166,7 +166,7 @@ def training(
         vp.vDataFrame("public.titanic")
 
     If you want to make some transformations checkout
-    :py:function:`~pipeline._transform.transformation`.
+    :py:func:`~pipeline._transform.transformation`.
 
     Then you can train a model.
     This example demonstrates how to use the `training`

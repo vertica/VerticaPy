@@ -909,8 +909,14 @@ class vDFFilter(vDFAgg):
 
             vdf = load_titanic()
 
+        .. ipython:: python
+            :suppress:
+
+            with open("SPHINX_DIRECTORY/figures/core_vDataFrame_dropna_input.html", "w", encoding="utf-8") as html_file:
+                html_file.write(vdf._repr_html_())
+
         .. raw:: html
-            :file: :file: SPHINX_DIRECTORY/figures/datasets_loaders_load_titanic.html
+            :file: SPHINX_DIRECTORY/figures/core_vDataFrame_dropna_input.html
 
         In the above dataset, notice that the **first**
         and **last** entries are identical i.e. duplicates.
@@ -1077,8 +1083,14 @@ class vDFFilter(vDFAgg):
 
             vdf = load_titanic()
 
+        .. ipython:: python
+            :suppress:
+
+            with open("SPHINX_DIRECTORY/figures/core_vDataFrame_filter_input.html", "w", encoding="utf-8") as html_file:
+                html_file.write(vdf._repr_html_())
+
         .. raw:: html
-            :file: :file: SPHINX_DIRECTORY/figures/datasets_loaders_load_titanic.html
+            :file: SPHINX_DIRECTORY/figures/core_vDataFrame_filter_input.html
 
         .. note::
 
@@ -1690,8 +1702,14 @@ class vDFFilter(vDFAgg):
 
             vdf = load_titanic()
 
+        .. ipython:: python
+            :suppress:
+
+            with open("SPHINX_DIRECTORY/figures/core_vDataFrame_sample_input.html", "w", encoding="utf-8") as html_file:
+                html_file.write(vdf._repr_html_())
+
         .. raw:: html
-            :file: :file: SPHINX_DIRECTORY/figures/datasets_loaders_load_titanic.html
+            :file: SPHINX_DIRECTORY/figures/core_vDataFrame_sample_input.html
 
         .. note::
 
@@ -1909,8 +1927,14 @@ class vDFFilter(vDFAgg):
 
             vdf = load_titanic()
 
+        .. ipython:: python
+            :suppress:
+
+            with open("SPHINX_DIRECTORY/figures/core_vDataFrame_search_input.html", "w", encoding="utf-8") as html_file:
+                html_file.write(vdf._repr_html_())
+
         .. raw:: html
-            :file: :file: SPHINX_DIRECTORY/figures/datasets_loaders_load_titanic.html
+            :file: SPHINX_DIRECTORY/figures/core_vDataFrame_search_input.html
 
         .. note::
 

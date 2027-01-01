@@ -1073,7 +1073,7 @@ class BinaryTreeRegressor(Tree):
         detailed examples and
         customization options,
         please see
-        :ref:`chart_gallery.tree`_
+        :ref:`chart_gallery.tree`
     """
 
     # Properties.
@@ -1304,7 +1304,7 @@ class BinaryTreeAnomaly(Tree):
         detailed examples and
         customization options,
         please see
-        :ref:`chart_gallery.tree`_
+        :ref:`chart_gallery.tree`
     """
 
     # Properties.
@@ -1555,7 +1555,7 @@ class BinaryTreeClassifier(Tree):
         detailed examples and
         customization options,
         please see
-        :ref:`chart_gallery.tree`_
+        :ref:`chart_gallery.tree`
     """
 
     # Properties.
@@ -1808,7 +1808,7 @@ class NonBinaryTree(Tree):
         detailed examples and
         customization options,
         please see
-        :ref:`chart_gallery.tree`_
+        :ref:`chart_gallery.tree`
     """
 
     # Properties.

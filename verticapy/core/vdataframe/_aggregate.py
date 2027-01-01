@@ -1575,7 +1575,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the  vDataColumns names.  If empty, all
             vDataColumns are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -1662,7 +1662,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the  vDataColumns names.  If empty, all
             vDataColumns are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -1743,7 +1743,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the  vDataColumns names.  If empty, all
             vDataColumns are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -1824,7 +1824,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the  vDataColumns names.  If empty, all
             vDataColumns are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -1908,7 +1908,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the  vDataColumns names.  If empty, all
             vDataColumns are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -2001,7 +2001,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the vDataColumns names. If empty, all vDataColumns
             are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any  optional parameter to pass to the Aggregate  function.
 
         Returns
@@ -2101,7 +2101,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the vDataColumns names. If empty, all vDataColumns
             are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any  optional parameter to pass to the Aggregate  function.
 
         Returns
@@ -2183,7 +2183,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the vDataColumns names. If empty, all vDataColumns
             are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter  to pass to  the Aggregate function.
 
         Returns
@@ -2275,7 +2275,7 @@ class vDFAgg(vDFEval):
         approx: bool, optional
             If set to True, the approximate median is returned. By setting this
             parameter to False, the function`s performance can drastically decrease.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate function.
 
         Returns
@@ -2364,7 +2364,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the vDataColumns names. If empty, all numerical vDataColumns are
             used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate function.
 
         Returns
@@ -2463,7 +2463,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List  of the vDataColumn  names.  If empty, all
             numerical vDataColumns are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -2575,7 +2575,7 @@ class vDFAgg(vDFEval):
             returned. By  setting  this parameter to  False,
             the  function's  performance   can  drastically
             decrease.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -2687,7 +2687,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List  of the vDataColumns names. If empty,  all
             numerical vDataColumns are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -2780,7 +2780,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the  vDataColumns names.  If empty, all
             numerical vDataColumns are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -2866,7 +2866,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List  of the vDataColumns names.  If empty, all
             numerical vDataColumns are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -2949,7 +2949,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the  vDataColumns names.  If empty, all
             numerical vDataColumns are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -3032,7 +3032,7 @@ class vDFAgg(vDFEval):
         columns: SQLColumns, optional
             List of the  vDataColumns  names. If empty, all
             numerical vDataColumns are used.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any optional parameter to pass to the Aggregate
             function.
 
@@ -3131,7 +3131,7 @@ class vDFAgg(vDFEval):
         desc: bool, optional
             If  set  to  True and ``sort_result`` is  set  to  True,
             the result is sorted in descending order.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any  optional  parameter  to  pass  to  the Aggregate
             function.
 
@@ -3242,7 +3242,7 @@ class vDFAgg(vDFEval):
             If set to True, the  approximate cardinality  is  returned.
             By  setting  this  parameter   to  False,  the  function's
             performance can drastically decrease.
-        **agg_kwargs
+        ``**agg_kwargs``
             Any   optional   parameter  to   pass   to  the  Aggregate
             function.
 

@@ -193,10 +193,13 @@ rst_prolog = """
 
 
 import os
+import re
 import sys
 from datetime import date
 
 sys.path.insert(0, os.path.abspath(".."))
+# Local Sphinx extensions
+sys.path.insert(0, os.path.abspath("_ext"))
 
 
 project = "VerticaPy"
@@ -216,6 +219,7 @@ extensions = [
     "sphinx_design",
     "sphinx_copybutton",
     "sphinx.ext.graphviz",
+    "pdf_embed",
 ]
 
 templates_path = ["_templates"]
@@ -278,10 +282,10 @@ html_theme_options = {
                             <div class="top-dropdown">
                                 <button class="dropdown-btn">&#9776;</button>
                                 <div class="dropdown-content">
-                                    <a class="top-button" href="./getting_started.html" id="sitenav-solutions">Getting Started</a>
-                                    <a class="top-button" href="./about_us.html" id="sitenav-solutions">About Us</a>
-                                    <a class="top-button" href="./api.html" id="sitenav-solutions">API Reference</a>
-                                    <a class="top-button" href="./examples.html" id="sitenav-solutions">Examples</a>
+                                    <a class="top-button" href="./getting_started/index.html" id="sitenav-solutions">Getting Started</a>
+                                    <a class="top-button" href="./about/index.html" id="sitenav-solutions">About Us</a>
+                                    <a class="top-button" href="./reference/index.html" id="sitenav-solutions">API Reference</a>
+                                    <a class="top-button" href="./examples/index.html" id="sitenav-solutions">Examples</a>
                                 </div>
                             </div>
                             <div class="search-top-dropdown">
@@ -330,9 +334,9 @@ html_theme_options = {
 
                             <div class="top-button-container">
                                 <a class="top-button" href="./index.html" id="sitenav-solutions">Home</a>
-                                <a class="top-button" href="./about_us.html" id="sitenav-solutions">About Us</a>
-                                <a class="top-button" href="./api.html" id="sitenav-solutions">API Reference</a>
-                                <a class="top-button" href="./examples.html" id="sitenav-solutions">Examples</a>
+                                <a class="top-button" href="./about/index.html" id="sitenav-solutions">About Us</a>
+                                <a class="top-button" href="./reference/index.html" id="sitenav-solutions">API Reference</a>
+                                <a class="top-button" href="./examples/index.html" id="sitenav-solutions">Examples</a>
                             </div>
 
                             <div class="right-content">
@@ -356,9 +360,108 @@ html_favicon = "_static/vp_logo.png"
 html_css_files = [
     "css/custom_styling.css",
     "css/rocket_branding.css",
-    "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    "css/pdf_embed.css",
+    "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/fontawesome.min.css",
     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/solid.min.css",
     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/brands.min.css",
     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css",
 ]
+html_js_files = ["js/highcharts_offline.js"]
+
+
+# -- Redirects for pages moved by the documentation restructuring ------------
+# Pages used to live directly under the HTML root (e.g. ``connection.html``).
+# For every row of ``redirects.csv`` a small HTML page is written at the old
+# location so that existing links and bookmarks keep working.
+
+REDIRECT_TEMPLATE = """<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="verticapy-redirect" content="{url}">
+<title>VerticaPy</title>
+<script>window.location.replace("{url}" + window.location.search + window.location.hash);</script>
+<meta http-equiv="refresh" content="0; url={url}">
+</head>
+<body>
+<p>This page has moved to <a href="{url}">{url}</a>.</p>
+</body>
+</html>
+"""
+
+
+def write_redirects(app, exception):
+    if exception is not None or app.builder.name != "html":
+        return
+    import csv
+    import logging
+
+    logger = logging.getLogger("sphinx.redirects")
+    with open(os.path.join(app.srcdir, "redirects.csv"), encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            old_page = os.path.join(app.outdir, row["old_page"] + ".html")
+            new_url = row["new_page"] + ".html"
+            # Never overwrite a real page; redirects from a previous build are
+            # recognised by their marker and rewritten.
+            if os.path.exists(old_page):
+                with open(old_page, encoding="utf-8") as existing:
+                    if "verticapy-redirect" not in existing.read():
+                        logger.warning(
+                            "Redirect not written, page exists: %s", old_page
+                        )
+                        continue
+            if not os.path.exists(os.path.join(app.outdir, new_url)):
+                logger.warning("Redirect target does not exist: %s", new_url)
+            with open(old_page, "w", encoding="utf-8") as out:
+                out.write(REDIRECT_TEMPLATE.format(url=new_url))
+
+
+# -- Embedded figure clean-up -------------------------------------------------
+# Figures are embedded with ``.. raw:: html`` from files produced by Plotly's
+# ``write_html`` and VerticaPy's Highcharts ``htmlcontent``. Each pattern
+# below only matches the markup these libraries generate.
+#
+# * Recent Plotly versions emit ``<style>html, body {height: 100%;}</style>``
+#   in the document head and ``height:100%`` on the wrapper ``<div>``. Once
+#   embedded in a page, the first rule clamps the whole page to the viewport
+#   height and the second makes Plotly's autosize grow figures inside tabs,
+#   so the following content overlaps the figure.
+# * code.highcharts.com rejects script requests without a ``Referer`` header,
+#   which is the case when the HTML documentation is opened from disk
+#   (``file://``), so Highcharts figures stay on "Loading....". jsDelivr
+#   serves the same Highcharts 6 files from the official npm package. Only
+#   version 6 library and module scripts are rewritten; other versions,
+#   unversioned URLs and map data are left unchanged. Both CDNs still require
+#   internet access; without it, ``_static/js/highcharts_offline.js``
+#   replaces "Loading...." with a message.
+
+_PLOTLY_HEAD_STYLE = re.compile(
+    r'(<head>\s*<meta charset="utf-8"\s*/?>\s*)'
+    r"<style>html, body \{height: 100%;\}</style>"
+)
+_PLOTLY_WRAPPER_HEIGHT = re.compile(
+    r'(<div style=")height:100%; (width:[^"]*">\s*'
+    r"<script[^>]*>\s*window\.PlotlyConfig)"
+)
+_HIGHCHARTS_SCRIPT_SRC = re.compile(
+    r'(<script\b[^>]*?\ssrc=")https?://code\.highcharts\.com/(?:maps/)?6/'
+    r'(?=(?:highcharts(?:-more|-3d)?|highmaps|modules/[a-z0-9-]+)\.js(?:[?#][^"]*)?")'
+)
+
+
+def clean_embedded_figures(app, pagename, templatename, context, doctree):
+    body = context.get("body")
+    if not body:
+        return
+    body = _PLOTLY_HEAD_STYLE.sub(r"\1", body)
+    body = _PLOTLY_WRAPPER_HEIGHT.sub(r"\1\2", body)
+    body = _HIGHCHARTS_SCRIPT_SRC.sub(
+        r"\1https://cdn.jsdelivr.net/npm/highcharts@6/", body
+    )
+    context["body"] = body
+
+
+def setup(app):
+    app.connect("html-page-context", clean_embedded_figures)
+    app.connect("build-finished", write_redirects)
