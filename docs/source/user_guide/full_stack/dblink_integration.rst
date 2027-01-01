@@ -385,7 +385,7 @@ We can set up a new connection in just one line by referencing the alias inside 
 
 Let's look at the airline table that we have in our ``postgreSQL`` database.
 
-.. code-block:: python
+.. code-block:: ipython
 
     %%sql
     /* Fetch all the data from the table airports in "pgdb" database. */
@@ -510,7 +510,7 @@ Let's try another query to find the ``TAIL_NUMBER`` and ``AIRLINE`` of all the f
 - ``flight_vertica`` (stored in Vertica)
 - ``airline`` (stored in ``PostgreSQL``)
 
-.. code-block:: python
+.. code-block:: ipython
 
     %%sql
     /* Fetch TAIL_NUMBER and AIRLINE after Joining the flight_vertica table with airline table in PostgreSQL database. */
@@ -545,7 +545,7 @@ In the following example, we try to get the ``TAIL_NUMBER``,
 - ``airline`` table (stored in ``PostgreSQL``)
 - ``airports`` table (stored in ``MySQL``)
 
-.. code-block:: python
+.. code-block:: ipython
 
     %%sql
     /* Fetch FLIGHT_NUMBER, AIRLINE and STATE after Joining the flight_vertica table with two other tables from different databases. */
@@ -631,7 +631,7 @@ We can now perform the same query involving the three tables:
 - ``airline`` table (stored in ``PostgreSQL``)
 - ``airports`` table (stored in ``MySQL``)
 
-.. code-block:: python
+.. code-block:: ipython
 
     %%sql
     SELECT 

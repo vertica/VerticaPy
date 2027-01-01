@@ -1129,8 +1129,14 @@ class vDCSystem(vDCTyping):
                 },
             )
 
+        .. ipython:: python
+            :suppress:
+
+            with open("SPHINX_DIRECTORY/figures/core_vDataColumn_add_copy_input.html", "w", encoding="utf-8") as html_file:
+                html_file.write(vdf._repr_html_())
+
         .. raw:: html
-            :file: SPHINX_DIRECTORY/figures/core_vDataFrame_sys_swap.html
+            :file: SPHINX_DIRECTORY/figures/core_vDataColumn_add_copy_input.html
 
         We can copy the "val" column, and name the
         new column:
@@ -1212,12 +1218,18 @@ class vDCSystem(vDCTyping):
 
         Let us create a dummy dataset and check its memory usage:
 
-        .. code-block:: python
+        .. ipython:: python
 
             vdf = vp.vDataFrame({"val": [0, 10, 20]})
 
+        .. ipython:: python
+            :suppress:
+
+            with open("SPHINX_DIRECTORY/figures/core_vDataColumn_memory_usage_input.html", "w", encoding="utf-8") as html_file:
+                html_file.write(vdf._repr_html_())
+
         .. raw:: html
-            :file: SPHINX_DIRECTORY/figures/core_vDataFrame_sys_current_relation.html
+            :file: SPHINX_DIRECTORY/figures/core_vDataColumn_memory_usage_input.html
 
         We can see the memory usage of the
         :py:class:`~vDataColumn` using:
@@ -1276,12 +1288,18 @@ class vDCSystem(vDCTyping):
         Let us create a dummy dataset and check its
         expected storage:
 
-        .. code-block:: python
+        .. ipython:: python
 
             vdf = vp.vDataFrame({"val": [0, 10, 20]})
 
+        .. ipython:: python
+            :suppress:
+
+            with open("SPHINX_DIRECTORY/figures/core_vDataColumn_store_usage_input.html", "w", encoding="utf-8") as html_file:
+                html_file.write(vdf._repr_html_())
+
         .. raw:: html
-            :file: SPHINX_DIRECTORY/figures/core_vDataFrame_sys_current_relation.html
+            :file: SPHINX_DIRECTORY/figures/core_vDataColumn_store_usage_input.html
 
         We can check the expected storage of the
         :py:class:`~vDataFrame` using:
@@ -1384,8 +1402,14 @@ class vDCSystem(vDCTyping):
                 },
             )
 
+        .. ipython:: python
+            :suppress:
+
+            with open("SPHINX_DIRECTORY/figures/core_vDataColumn_rename_input.html", "w", encoding="utf-8") as html_file:
+                html_file.write(vdf._repr_html_())
+
         .. raw:: html
-            :file: SPHINX_DIRECTORY/figures/core_vDataFrame_sys_swap.html
+            :file: SPHINX_DIRECTORY/figures/core_vDataColumn_rename_input.html
 
         We can copy the "val" column, and name the
         new column:

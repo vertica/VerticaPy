@@ -4,7 +4,7 @@
 Version 1.1.0
 ===============
 
-This release encompasses all the features introduced in ``1.0.0`` (see :ref:`whats_new_v1_0_0`) and introduces additional functionalities along with more precise docstrings.
+This release encompasses all the features introduced in ``1.0.0`` and introduces additional functionalities along with more precise docstrings.
 
 Options
 --------

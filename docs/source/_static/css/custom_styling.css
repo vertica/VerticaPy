@@ -549,7 +549,10 @@ body {
 
 /* Cards on Index Page */
 .custom-card-2 {
-  height: 370px; /* Adjust the desired height */
+  /* Grow with the content (long titles wrap to two lines) while keeping all
+     cards in a grid row the same height, so the footers stay aligned. */
+  min-height: 370px;
+  height: 100%;
 }
 
 .custom-card-customer-test {
@@ -1054,7 +1057,7 @@ article, article .align-default {
 @media (max-width: 36em) {
 /* Cards on Index Page */
 .custom-card-2 {
-  height: 265px; /* Adjust the desired height */
+  min-height: 265px; /* Adjust the desired height */
   /* Add more styles as needed */
 }
 /* Cards on Machine Learning page */

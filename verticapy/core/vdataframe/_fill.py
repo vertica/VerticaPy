@@ -128,8 +128,14 @@ class vDFFill(vDFPivot):
 
             data = load_titanic()
 
+        .. ipython:: python
+            :suppress:
+
+            with open("SPHINX_DIRECTORY/figures/core_vDataFrame_fillna_input.html", "w", encoding="utf-8") as html_file:
+                html_file.write(data._repr_html_())
+
         .. raw:: html
-            :file: :file: SPHINX_DIRECTORY/figures/datasets_loaders_load_titanic.html
+            :file: SPHINX_DIRECTORY/figures/core_vDataFrame_fillna_input.html
 
         .. note::
 
@@ -806,8 +812,14 @@ class vDCFill(vDCMath):
             from verticapy.datasets import load_titanic
             data = load_titanic()
 
+        .. ipython:: python
+            :suppress:
+
+            with open("SPHINX_DIRECTORY/figures/core_vDataColumn_fillna_input.html", "w", encoding="utf-8") as html_file:
+                html_file.write(data._repr_html_())
+
         .. raw:: html
-            :file: :file: SPHINX_DIRECTORY/figures/datasets_loaders_load_titanic.html
+            :file: SPHINX_DIRECTORY/figures/core_vDataColumn_fillna_input.html
 
         .. note::
 
